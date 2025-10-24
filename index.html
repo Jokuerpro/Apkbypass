@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APK Login Bypass Tool</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🛡️ أداة تجاوز تسجيل الدخول لتطبيقات APK</h1>
+            <p>أداة متقدمة لتعديل وتجاوز أنظمة المصادقة في تطبيقات Android</p>
+        </header>
+
+        <div class="upload-section">
+            <div class="upload-box" id="dropZone">
+                <input type="file" id="apkFile" accept=".apk" hidden>
+                <div class="upload-content">
+                    <i class="upload-icon">📱</i>
+                    <h3>اسحب وأفلت ملف APK هنا</h3>
+                    <p>أو انقر لاختيار الملف</p>
+                    <button class="btn-primary" onclick="document.getElementById('apkFile').click()">
+                        اختيار ملف APK
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="analysis-section hidden" id="analysisSection">
+            <h2>🔍 تحليل التطبيق</h2>
+            <div class="analysis-grid">
+                <div class="analysis-card">
+                    <h4>معلومات التطبيق</h4>
+                    <div id="appInfo"></div>
+                </div>
+                <div class="analysis-card">
+                    <h4>أنشطة التسجيل</h4>
+                    <div id="loginActivities"></div>
+                </div>
+                <div class="analysis-card">
+                    <h4>الدوال الأصلية</h4>
+                    <div id="nativeMethods"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bypass-section hidden" id="bypassSection">
+            <h2>⚡ إعدادات التجاوز</h2>
+            
+            <div class="bypass-options">
+                <div class="option-group">
+                    <label>
+                        <input type="checkbox" id="autoLogin" checked>
+                        تسجيل دخول تلقائي
+                    </label>
+                    <label>
+                        <input type="checkbox" id="bypassNative" checked>
+                        تجاوز الدوال الأصلية
+                    </label>
+                    <label>
+                        <input type="checkbox" id="removeValidation" checked>
+                        إزالة التحقق من الصحة
+                    </label>
+                </div>
+
+                <div class="method-selection">
+                    <h4>طريقة التجاوز:</h4>
+                    <select id="bypassMethod">
+                        <option value="lambda">تعديل Lambda مباشر</option>
+                        <option value="native">تجاوز الدوال الأصلية</option>
+                        <option value="auto">تسجيل تلقائي كامل</option>
+                        <option value="advanced">متقدم (جميع الطرق)</option>
+                    </select>
+                </div>
+
+                <div class="custom-patch">
+                    <h4>تصحيح مخصص:</h4>
+                    <textarea id="customSmali" placeholder="أضف كود Smali مخصص هنا..."></textarea>
+                </div>
+            </div>
+
+            <button class="btn-process" id="processBtn" onclick="processAPK()">
+                🛠️ معالجة وتجاوز APK
+            </button>
+        </div>
+
+        <div class="progress-section hidden" id="progressSection">
+            <h2>📊 سير المعالجة</h2>
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="progress-text" id="progressText">جاري التحضير...</div>
+            </div>
+            <div class="log-container">
+                <div id="processLog"></div>
+            </div>
+        </div>
+
+        <div class="result-section hidden" id="resultSection">
+            <h2>✅ تمت المعالجة بنجاح</h2>
+            <div class="result-card">
+                <div class="result-info">
+                    <h4>APK المعدل جاهز للتحميل</h4>
+                    <p id="resultDetails"></p>
+                    <div class="file-info">
+                        <span id="fileSize"></span>
+                        <span id="processTime"></span>
+                    </div>
+                </div>
+                <button class="btn-download" id="downloadBtn">
+                    ⬇️ تحميل APK المعدل
+                </button>
+            </div>
+            
+            <div class="instructions">
+                <h4>📋 تعليمات التثبيت:</h4>
+                <ol>
+                    <li>قم بتحميل الملف المعدل</li>
+                    <li>قم بإلغاء تثبيت النسخة الأصلية (إذا كانت مثبتة)</li>
+                    <li>قم بتثبيت النسخة المعدلة</li>
+                    <li>استمتع بالتطبيق بدون قيود!</li>
+                </ol>
+            </div>
+        </div>
+
+        <footer>
+            <p>⚠️ للأغراض التعليمية والاختبار فقط. استخدم بمسؤولية.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

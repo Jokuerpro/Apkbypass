@@ -1,0 +1,22 @@
+
+{
+    "name": "APK Login Bypass Tool",
+    "short_name": "APKBypass",
+    "description": "أداة متقدمة لتجاوز أنظمة المصادقة في تطبيقات Android",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#0f172a",
+    "theme_color": "#2563eb",
+    "icons": [
+        {
+            "src": "icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}
